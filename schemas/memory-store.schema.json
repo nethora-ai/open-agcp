@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://agcp.dev/schemas/v1alpha1/memory-store.schema.json",
-  "title": "AGCP Memory Store Manifest",
+  "$id": "https://raw.githubusercontent.com/nethora-ai/open-agcp/main/schemas/memory-store.schema.json",
+  "title": "OpenAGCP Memory Store Manifest",
   "type": "object",
   "required": [
     "apiVersion",
@@ -11,7 +11,7 @@
   ],
   "properties": {
     "apiVersion": {
-      "const": "agcp.dev/v1alpha1"
+      "const": "openagcp/v1alpha1"
     },
     "kind": {
       "const": "MemoryStore"
@@ -48,10 +48,33 @@
       ],
       "properties": {
         "provider": {
-          "type": "object"
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "minLength": 1
+            },
+            "adapter": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
         },
         "scope": {
-          "type": "object"
+          "type": "object",
+          "properties": {
+            "tenantIsolation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "subjects": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
         },
         "categories": {
           "type": "object",
@@ -59,23 +82,79 @@
             "allowed": {
               "type": "array",
               "items": {
-                "enum": [
-                  "session",
-                  "episodic",
-                  "semantic",
-                  "procedural",
-                  "profile",
-                  "derived"
-                ]
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "denied": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
               }
             }
           }
         },
         "data": {
-          "type": "object"
+          "type": "object",
+          "properties": {
+            "classification": {
+              "type": "string",
+              "minLength": 1
+            },
+            "purposes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "prohibitedUses": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
         },
         "operations": {
-          "type": "object"
+          "type": "object",
+          "properties": {
+            "discover": {
+              "type": "boolean"
+            },
+            "read": {
+              "type": "boolean"
+            },
+            "search": {
+              "type": "boolean"
+            },
+            "write": {
+              "type": "boolean"
+            },
+            "update": {
+              "type": "boolean"
+            },
+            "delete": {
+              "type": "boolean"
+            },
+            "export": {
+              "type": "boolean"
+            },
+            "share": {
+              "type": "boolean"
+            },
+            "correct": {
+              "type": "boolean"
+            },
+            "retain": {
+              "type": "boolean"
+            },
+            "expire": {
+              "type": "boolean"
+            }
+          }
         },
         "retention": {
           "type": "object",
@@ -94,15 +173,30 @@
                 "tombstone",
                 "archive"
               ]
-            },
-            "cascadingLineageDeletion": {
-              "type": "boolean",
-              "default": true
             }
           }
         },
         "controls": {
-          "type": "object"
+          "type": "object",
+          "properties": {
+            "retrievalAuthorization": {
+              "type": "string",
+              "minLength": 1
+            },
+            "provenanceRequired": {
+              "type": "boolean"
+            },
+            "sensitiveDataScan": {
+              "type": "boolean"
+            },
+            "humanReviewFor": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
         }
       }
     }

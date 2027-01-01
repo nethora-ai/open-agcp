@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://agcp.dev/schemas/v1alpha1/policy.schema.json",
-  "title": "AGCP Policy & Budget Guardrails",
+  "$id": "https://raw.githubusercontent.com/nethora-ai/open-agcp/main/schemas/policy.schema.json",
+  "title": "OpenAGCP Policy & Budget Guardrails",
   "type": "object",
   "required": [
     "apiVersion",
@@ -11,7 +11,7 @@
   ],
   "properties": {
     "apiVersion": {
-      "const": "agcp.dev/v1alpha1"
+      "const": "openagcp/v1alpha1"
     },
     "kind": {
       "const": "Policy"
@@ -27,49 +27,176 @@
           "type": "string"
         },
         "version": {
-          "type": "string"
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          ]
         }
       }
     },
     "spec": {
       "type": "object",
       "properties": {
-        "budgets": {
-          "type": "object",
-          "properties": {
-            "maxDelegationDepth": {
-              "type": "integer",
-              "minimum": 1
-            },
-            "maxToolCallsPerRun": {
-              "type": "integer",
-              "minimum": 1
-            },
-            "maxScriptExecutionsPerRun": {
-              "type": "integer",
-              "minimum": 0
-            },
-            "maxWallClockSeconds": {
-              "type": "integer",
-              "minimum": 1
-            },
-            "maxEstimatedCostUsd": {
-              "type": "number",
-              "minimum": 0
-            },
-            "onBudgetExceeded": {
-              "enum": [
-                "deny_tool",
-                "deny_and_pause",
-                "terminate_run"
-              ]
-            }
-          }
-        },
         "rules": {
           "type": "array",
           "items": {
             "type": "object"
+          }
+        },
+        "budgets": false,
+        "target": {
+          "type": "object",
+          "properties": {
+            "environment": {
+              "type": "string",
+              "minLength": 1
+            },
+            "agentIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "budget": {
+          "type": "object",
+          "properties": {
+            "scope": {
+              "type": "string",
+              "minLength": 1
+            },
+            "enforcement": {
+              "enum": [
+                "hard",
+                "advisory"
+              ]
+            },
+            "limits": {
+              "type": "object",
+              "properties": {
+                "max_delegation_depth": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "max_child_runs": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "max_tool_calls_per_run": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "max_model_calls_per_run": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "max_tool_calls_per_minute": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "max_input_tokens": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "max_output_tokens": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "max_total_tokens": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "max_cost_micros": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "max_duration_seconds": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "max_retries_per_operation": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "max_parallel_tasks": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "max_memory_reads": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "max_memory_writes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "max_script_cpu_ms": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "max_script_memory_bytes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "additionalProperties": false
+            },
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "onExhaustion": {
+              "type": "string",
+              "minLength": 1
+            },
+            "unknownUsage": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "scope",
+            "enforcement",
+            "limits"
+          ],
+          "if": {
+            "properties": {
+              "limits": {
+                "required": [
+                  "max_cost_micros"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "currency"
+            ]
           }
         }
       }

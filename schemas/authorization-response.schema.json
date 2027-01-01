@@ -1,19 +1,25 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://agcp.dev/schemas/v1alpha1/authorization-response.schema.json",
-  "title": "AGCP Authorization Response",
+  "$id": "https://raw.githubusercontent.com/nethora-ai/open-agcp/main/schemas/authorization-response.schema.json",
+  "title": "OpenAGCP Authorization Response",
   "type": "object",
   "required": [
     "api_version",
     "request_id",
     "decision",
+    "reason_code",
+    "policy_id",
+    "policy_version",
+    "obligations",
     "decision_id",
     "issued_at",
-    "expires_at"
+    "expires_at",
+    "operation_digest",
+    "budget_id"
   ],
   "properties": {
     "api_version": {
-      "const": "agcp.dev/v1alpha1"
+      "const": "openagcp/v1alpha1"
     },
     "request_id": {
       "type": "string"
@@ -53,7 +59,10 @@
               "require_step_up_auth",
               "deny_external_egress",
               "redact_output",
-              "limit_execution_time"
+              "limit_execution_time",
+              "restrict_columns",
+              "reserve_budget",
+              "enforce_rate_limit"
             ]
           },
           "parameters": {
@@ -72,6 +81,14 @@
     "expires_at": {
       "type": "string",
       "format": "date-time"
+    },
+    "operation_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "budget_id": {
+      "type": "string",
+      "minLength": 1
     }
   }
 }
