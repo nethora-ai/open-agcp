@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/nethora-ai/open-agcp/main/schemas/event.schema.json",
+  "$id": "https://raw.githubusercontent.com/openagcp/open-agcp/main/schemas/event.schema.json",
   "title": "OpenAGCP logical governance event (§13.1)",
   "type": "object",
   "required": [

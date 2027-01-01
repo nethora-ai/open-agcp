@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/nethora-ai/open-agcp/main/schemas/script.schema.json",
+  "$id": "https://raw.githubusercontent.com/openagcp/open-agcp/main/schemas/script.schema.json",
   "title": "OpenAGCP Script",
   "type": "object",
   "required": [

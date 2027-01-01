@@ -4,7 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 spec = Path('specification/OpenAGCP-SPEC-v1.1.0-draft.md')
-repo = 'https://github.com/nethora-ai/open-agcp'
+repo = 'https://github.com/openagcp/open-agcp'
 source = subprocess.check_output(['pandoc','-f','gfm','-t','html5','--wrap=none',spec],text=True)
 source = source[source.index('<h2 id="1-'):]
 source = source.replace('href="../',f'href="{repo}/blob/main/')
