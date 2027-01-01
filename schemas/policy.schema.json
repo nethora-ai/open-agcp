@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agcp.dev/schemas/v1alpha1/policy.schema.json",
+  "title": "AGCP Policy & Budget Guardrails",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "const": "agcp.dev/v1alpha1"
+    },
+    "kind": {
+      "const": "Policy"
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "properties": {
+        "budgets": {
+          "type": "object",
+          "properties": {
+            "maxDelegationDepth": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "maxToolCallsPerRun": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "maxScriptExecutionsPerRun": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "maxWallClockSeconds": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "maxEstimatedCostUsd": {
+              "type": "number",
+              "minimum": 0
+            },
+            "onBudgetExceeded": {
+              "enum": [
+                "deny_tool",
+                "deny_and_pause",
+                "terminate_run"
+              ]
+            }
+          }
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

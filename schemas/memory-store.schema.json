@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agcp.dev/schemas/v1alpha1/memory-store.schema.json",
+  "title": "AGCP Memory Store Manifest",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "const": "agcp.dev/v1alpha1"
+    },
+    "kind": {
+      "const": "MemoryStore"
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "owner"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "owner": {
+          "type": "string"
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "required": [
+        "provider",
+        "scope",
+        "categories",
+        "data",
+        "operations",
+        "retention",
+        "controls"
+      ],
+      "properties": {
+        "provider": {
+          "type": "object"
+        },
+        "scope": {
+          "type": "object"
+        },
+        "categories": {
+          "type": "object",
+          "properties": {
+            "allowed": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "session",
+                  "episodic",
+                  "semantic",
+                  "procedural",
+                  "profile",
+                  "derived"
+                ]
+              }
+            }
+          }
+        },
+        "data": {
+          "type": "object"
+        },
+        "operations": {
+          "type": "object"
+        },
+        "retention": {
+          "type": "object",
+          "required": [
+            "defaultDays",
+            "expiryAction"
+          ],
+          "properties": {
+            "defaultDays": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "expiryAction": {
+              "enum": [
+                "delete",
+                "tombstone",
+                "archive"
+              ]
+            },
+            "cascadingLineageDeletion": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        },
+        "controls": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

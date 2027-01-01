@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agcp.dev/schemas/v1alpha1/authorization-request.schema.json",
+  "title": "AGCP Authorization Request",
+  "type": "object",
+  "required": [
+    "api_version",
+    "request_id",
+    "tenant_id",
+    "subject",
+    "delegation",
+    "action",
+    "resource",
+    "context"
+  ],
+  "properties": {
+    "api_version": {
+      "const": "agcp.dev/v1alpha1"
+    },
+    "request_id": {
+      "type": "string"
+    },
+    "tenant_id": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "principal_id"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "human",
+            "agent",
+            "runtime",
+            "connector",
+            "service"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "principal_id": {
+          "type": "string"
+        }
+      }
+    },
+    "delegation": {
+      "type": "object",
+      "required": [
+        "verification_method",
+        "chain"
+      ],
+      "properties": {
+        "verification_method": {
+          "enum": [
+            "rfc8693-token-exchange",
+            "spiffe-svid",
+            "unverified"
+          ]
+        },
+        "exchange_token": {
+          "type": "string",
+          "description": "Signed RFC 8693 JWT or SVID bundle"
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "chain": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "type",
+              "id",
+              "verified"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "user",
+                  "agent",
+                  "service"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "verified": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "action": {
+      "type": "string"
+    },
+    "resource": {
+      "type": "object",
+      "required": [
+        "type",
+        "id"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "skill",
+            "capability",
+            "tool",
+            "plugin",
+            "script",
+            "memory_store",
+            "memory_item",
+            "agent"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "required": [
+        "environment",
+        "run_id",
+        "trace_id"
+      ],
+      "properties": {
+        "environment": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "trace_id": {
+          "type": "string"
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "approval_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "budget_usage": {
+          "type": "object",
+          "properties": {
+            "tool_calls": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "script_executions": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "estimated_cost_usd": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

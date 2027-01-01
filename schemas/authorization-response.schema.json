@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agcp.dev/schemas/v1alpha1/authorization-response.schema.json",
+  "title": "AGCP Authorization Response",
+  "type": "object",
+  "required": [
+    "api_version",
+    "request_id",
+    "decision",
+    "decision_id",
+    "issued_at",
+    "expires_at"
+  ],
+  "properties": {
+    "api_version": {
+      "const": "agcp.dev/v1alpha1"
+    },
+    "request_id": {
+      "type": "string"
+    },
+    "decision": {
+      "enum": [
+        "permit",
+        "deny",
+        "not_applicable",
+        "indeterminate"
+      ]
+    },
+    "reason_code": {
+      "type": "string"
+    },
+    "policy_id": {
+      "type": "string"
+    },
+    "policy_version": {
+      "type": "string"
+    },
+    "obligations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "audit",
+              "require_human_approval",
+              "mask_fields",
+              "limit_rows",
+              "use_scoped_credential",
+              "require_step_up_auth",
+              "deny_external_egress",
+              "redact_output",
+              "limit_execution_time"
+            ]
+          },
+          "parameters": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "decision_id": {
+      "type": "string"
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
