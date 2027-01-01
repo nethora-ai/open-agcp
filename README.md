@@ -17,3 +17,7 @@ durable sink and dispatch ledger.
 
 Run `python -m unittest discover -s tests` with Python 3.10+, jsonschema
 4.18+ with format support and PyYAML. Install OPA 1.x on PATH for policy tests.
+
+## License
+
+[MIT](LICENSE)

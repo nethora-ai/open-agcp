@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenAGCP — Open Agent Governance &amp; Capability Protocol</title>
+<meta name="description" content="Read the OpenAGCP v1.1.0 draft specification for AI agent governance, authorization, skills, memory, budgets and runtime conformance.">
+<link rel="canonical" href="https://openagcp.org/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23008672' d='M16 0L32 9 16 18 0 9M0 16L16 25 32 16V23L16 32 0 23Z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142d31;font:16px/1.7 Arial,sans-serif;--green:#007662;--line:#dae6e3}
+a{color:var(--green);text-underline-offset:4px}a:hover{text-decoration:underline}
+.wrap{width:min(1170px,90%);margin:auto}header{position:sticky;top:0;background:white;z-index:4;border-bottom:1px solid var(--line)}
+header div,.brand,.links,.links a,.actions,.actions a,footer{display:flex;align-items:center}
+header div,footer{justify-content:space-between;height:72px}
+header a,.actions a,nav a{color:inherit;text-decoration:none}
+.brand{gap:10px;font-size:22px;font-weight:700;letter-spacing:-1px}
+.links{gap:32px;font-size:14px;font-weight:600}.links a{gap:7px;height:72px}.links a:first-child{color:var(--green);border-bottom:2px solid}
+.hero{background:linear-gradient(105deg,#f6fbfa,#e2f6ef);border-bottom:1px solid var(--line);overflow:hidden}
+.hero .wrap{position:relative;padding:55px 0 58px}
+.art{position:absolute;height:100%;width:55%;right:-4%;top:0}
+.label,small,nav span{font:600 12px monospace;letter-spacing:1.4px;color:var(--green)}
+.label{display:flex;align-items:center;gap:12px;text-transform:uppercase}
+.label b{border:1px solid #a9d8cc;border-radius:5px;padding:4px 8px;background:#e0f4ee;letter-spacing:.4px}
+h1{font-size:clamp(56px,6vw,84px);letter-spacing:-.06em;line-height:1.08;margin:18px 0 8px}
+.hero p{font-size:clamp(17px,1.65vw,23px);letter-spacing:-.5px;color:#39565a;margin:0}
+.actions{gap:12px;margin-top:28px}.actions a{border:1px solid #b6d2cb;background:#fff;border-radius:7px;font-size:14px;font-weight:bold;gap:15px;padding:10px 18px}
+.actions a:first-child{color:white;background:var(--green);border-color:var(--green)}
+main.wrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:6%;padding:48px 0}
+aside{position:sticky;top:98px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;scrollbar-width:thin;padding-right:18px;border-right:1px solid var(--line)}
+input,button{font:inherit;color:inherit;background:white;border:1px solid #ccdcd9;border-radius:7px;width:100%;padding:9px 12px;font-size:14px}
+aside .label{margin:28px 0 14px;color:#5a706f}
+nav a{display:flex;gap:12px;font-size:14px;line-height:1.45;padding:10px;border-radius:6px}
+nav span{line-height:20px;letter-spacing:0;color:#738784}
+nav a.active,nav a:hover{background:#e5f6f0;color:var(--green);text-decoration:none}
+.active span{color:inherit}button{display:none}
+article{max-width:790px;overflow-wrap:anywhere;color:#34494d}
+h2,h3,h4{color:#132e31;line-height:1.25;letter-spacing:-.035em;scroll-margin-top:105px}
+h2{font-size:34px;margin:0 0 24px}small{display:block;font-size:15px;margin-bottom:12px}
+small:before{content:'SECTION ';font-size:12px}h3{font-size:23px;margin:34px 0 16px}h4{font-size:19px}
+hr{border:none;border-top:1px solid var(--line);margin:44px 0}
+li{margin:.4em 0}code{color:#066c5b;background:#eef6f4;border-radius:4px;padding:2px 4px;font-size:.9em}
+pre,.scroll,figure{overflow:auto;margin:20px 0}figure svg{min-width:640px}table{border-collapse:collapse;font-size:14px;text-align:left;width:100%}th,td{border:1px solid var(--line);padding:10px}th{background:#f1f8f6}
+footer{border-top:1px solid var(--line);font-size:14px}
+@media(max-width:900px){.art{width:44%;right:-6%}main.wrap{grid-template-columns:220px minmax(0,1fr);gap:4%}.links{gap:18px}}
+@media(max-width:740px){.links a:first-child,.art{display:none}.links{font-size:12px;gap:12px}.brand{font-size:18px;gap:4px}.brand svg{width:23px}.links svg{display:none}
+header div,.links a{height:58px}.hero .wrap{padding:36px 0}.label{font-size:10px}h1{font-size:52px}.actions a{padding:10px;gap:6px;font-size:13px}
+main.wrap{display:block;padding:0 0 28px}aside{background:white;top:58px;z-index:2;padding:10px 0;max-height:64vh;border:0}button{display:block;text-align:left;cursor:pointer}aside section{display:none;padding:12px 0}aside.open section{display:block}h2{font-size:29px}article{padding-top:24px}h2,h3,h4{scroll-margin-top:134px}}
+</style></head><body>
+<header><div class="wrap"><a class="brand" href="#"><svg width="31" height="32" viewBox="0 0 32 32" fill="#008671"><path d="M16 0L32 9 16 18 0 9M0 16L16 25 32 16V23L16 32 0 23"/></svg>OpenAGCP</a>
+<div class="links"><a href="#1-status-and-terminology">Specification</a><a href="REPO/tree/main/schemas">Schemas</a><a href="REPO/tree/main/samples">Samples</a><a href="REPO">GitHub <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M2 12L12 2M3 2H12V11" stroke="currentColor" fill="none" stroke-width="1.6"/></svg></a></div></div></header>
+<div class="hero"><div class="wrap">
+<svg class="art" aria-hidden="true" viewBox="0 0 600 355" fill="none">
+<defs>
+<pattern id="grid" width="84" height="48" patternUnits="userSpaceOnUse"><path d="M0 0L84 48M0 48L84 0" stroke="#68b5a5" opacity=".28" stroke-width=".8"/><circle cx="42" cy="24" r="1.7" fill="#78bdae"/></pattern>
+<linearGradient id="glass" x2="1" y2="1"><stop stop-color="#faffff"/><stop offset="1" stop-color="#78d6c1" stop-opacity=".68"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#39baa0"/><stop offset=".5" stop-color="#00a48b"/><stop offset=".51" stop-color="#007869"/><stop offset="1" stop-color="#0a9b8b"/></linearGradient>
+<radialGradient id="fade"><stop offset=".62" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+<mask id="edges"><ellipse cx="305" cy="183" rx="306" ry="252" fill="url(#fade)"/></mask>
+<g id="layer" stroke="#158d78">
+<path d="M-129 0V10Q-129 15 -120 20L-12 81Q0 88 12 81L120 20Q129 15 129 10V0" fill="url(#edge)"/>
+<path d="M-121 -8L-12 -70Q0 -77 12 -70L121 -8Q137 0 121 8L12 70Q0 77 -12 70L-121 8Q-137 0 -121 -8" fill="url(#glass)"/>
+<path d="M-111 0L0 -63 111 0 0 63Z" stroke="white" opacity=".85"/>
+</g>
+<g id="node"><circle r="9" fill="#effff9" stroke="#09967d"/><circle r="4" fill="#00876e"/></g>
+</defs>
+<path d="M0 0H600V355H0Z" fill="url(#grid)" mask="url(#edges)"/>
+<g transform="translate(308 172)">
+<path d="M0 0L-183 -105H-240M0 0L185 -106H232M0 0L213 122M0 0L-194 111H-235M-110 53L-211 -5H-257M107 51L208 -7H249" stroke="#089378" stroke-width="1.5"/>
+<use href="#node" x="-240" y="-105"/><use href="#node" x="232" y="-106"/><use href="#node" x="-235" y="111"/><use href="#node" x="213" y="122"/><use href="#node" x="-257" y="-5"/><use href="#node" x="249" y="-7"/>
+<use href="#layer" y="58"/><use href="#layer" y="2"/><use href="#layer" y="-54"/>
+<path d="M0 -89L58 -56 0 -23 -58 -56Z" fill="#008671"/><path d="M0 -73L30 -56 0 -39 -30 -56Z" fill="#dcfff6"/>
+<path d="M-129 -54V59M129 -54V59M0 21V135" stroke="#008671" stroke-dasharray="3 5"/>
+</g></svg>
+
+<div class="label">Protocol specification <b>v1.1.0 draft</b></div>
+<h1>OpenAGCP</h1><p>Open Agent Governance &amp; Capability Protocol</p>
+<div class="actions"><a href="#1-status-and-terminology">Read specification <span>↓</span></a><a href="REPO/blob/main/specification/OpenAGCP-SPEC-v1.1.0-draft.md">View on GitHub <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M2 12L12 2M3 2H12V11" stroke="currentColor" fill="none" stroke-width="1.6"/></svg></a></div>
+</div></div>
+<main class="wrap"><aside><button aria-expanded="false">Contents and search +</button><section>
+<input type="search" aria-label="Search specification" placeholder="Search specification…">
+<div class="label">Contents</div><nav>NAVIGATION</nav><div role="status"></div></section></aside>
+<article>DOCUMENT</article></main>
+<footer class="wrap"><a href="REPO/blob/main/LICENSE">MIT License</a><a href="#">Back to top ↑</a></footer>
+<script>
+const panel=document.querySelector('aside'), toggle=panel.querySelector('button'),
+  search=panel.querySelector('input'), nav=panel.querySelector('nav'), contents=nav.innerHTML,
+  headings=[...document.querySelectorAll('article h2')];
+function menu(open){
+  panel.classList.toggle('open',open);
+  toggle.setAttribute('aria-expanded',String(open));
+}
+toggle.onclick=()=>menu(!panel.classList.contains('open'));
+function active(){
+  const current=headings.filter(h=>h.getBoundingClientRect().top<=145).pop()||headings[0];
+  for(const a of nav.children) a.classList.toggle('active',a.hash==='#'+current.id);
+}
+addEventListener('scroll',active,{passive:true});
+active();
+const entries=[...document.querySelectorAll('article h2,article h3,article h4')].map(h=>{
+  let text=h.innerText;
+  for(let n=h.nextElementSibling;n&&!n.matches('h2,h3,h4');n=n.nextElementSibling) text+=' '+n.textContent;
+  return [h,text.toLowerCase().replace(/\s+/g,' ')];
+});
+search.oninput=()=>{
+  const q=search.value.trim().toLowerCase();
+  nav.innerHTML=q?'':contents;
+  if(q) for(const [h,text] of entries){
+    if(!text.includes(q))continue;
+    const a=document.createElement('a');
+    a.href='#'+h.id;a.textContent=h.innerText.replace(/\n/g,' · ');nav.append(a);
+  }
+  panel.querySelector('[role=status]').textContent=nav.childElementCount?'':'No matching sections';
+  active();
+};
+nav.onclick=()=>menu(false);
+</script>
+
+</body></html>
