@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/nethora-ai/open-agcp/main/schemas/script.schema.json",
+  "title": "OpenAGCP Script",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "const": "openagcp/v1alpha1"
+    },
+    "kind": {
+      "const": "Script"
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "owner"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "required": [
+        "artifact",
+        "runtime",
+        "permissions",
+        "limits"
+      ],
+      "properties": {
+        "artifact": {
+          "type": "object",
+          "required": [
+            "repository",
+            "manifestDigest",
+            "signature"
+          ],
+          "properties": {
+            "repository": {
+              "type": "string",
+              "minLength": 1
+            },
+            "manifestDigest": {
+              "type": "string",
+              "pattern": "^sha256:[a-f0-9]{64}$"
+            },
+            "signature": {
+              "type": "object",
+              "required": [
+                "required"
+              ],
+              "properties": {
+                "required": {
+                  "type": "boolean"
+                },
+                "verificationProfile": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "runtime": {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "minLength": 1
+            },
+            "image": {
+              "type": "string",
+              "minLength": 1
+            },
+            "user": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "permissions": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "filesystem": {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "read": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "write": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "network": {
+              "type": "object",
+              "required": [
+                "allow"
+              ],
+              "properties": {
+                "allow": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "secrets": {
+              "type": "object",
+              "required": [
+                "references"
+              ],
+              "properties": {
+                "references": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "limits": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "cpu": {
+              "type": "string",
+              "minLength": 1
+            },
+            "memory": {
+              "type": "string",
+              "minLength": 1
+            },
+            "timeoutSeconds": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "maxOutputBytes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "effects": {
+          "type": "object",
+          "required": [
+            "classification",
+            "productionMutation"
+          ],
+          "properties": {
+            "classification": {
+              "type": "string",
+              "minLength": 1
+            },
+            "productionMutation": {
+              "type": "boolean"
+            }
+          }
+        },
+        "governance": {
+          "type": "object",
+          "required": [
+            "approvalRequired"
+          ],
+          "properties": {
+            "approvalRequired": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "api_version": "openagcp/v1alpha1",
+  "kind": "Execution",
+  "id": "run-771",
+  "root_run_id": "run-771",
+  "parent_run_id": null,
+  "state": "running",
+  "budget": {
+    "id": "budget-run-771",
+    "scope": "run-tree",
+    "policy_revision": 7,
+    "currency": "USD",
+    "pricing_revision": "provider-approved-2027-01",
+    "limits": {"max_tool_calls_per_run": 40, "max_total_tokens": 150000, "max_cost_micros": 5000000},
+    "committed": {"tool_calls": 11, "total_tokens": 38400, "cost_micros": 1140000},
+    "reserved": {"tool_calls": 2, "total_tokens": 6000, "cost_micros": 200000},
+    "available": {"tool_calls": 27, "total_tokens": 105600, "cost_micros": 3660000}
+  }
+}

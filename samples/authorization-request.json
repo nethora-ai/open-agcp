@@ -1,0 +1,29 @@
+{
+  "api_version": "openagcp/v1alpha1",
+  "request_id": "auth-req-9081",
+  "tenant_id": "acme",
+  "verified_subject": {
+    "subject_id": "user-456",
+    "actor_id": "spiffe://acme/agent-b",
+    "issuer": "https://auth.example.com",
+    "audience": "urn:acme:monitoring-api",
+    "client_id": "agent-b-client",
+    "token_id": "access-789",
+    "scopes": ["monitoring.read"],
+    "delegation_id": "deleg-b-21",
+    "delegation_depth": 1,
+    "sender_constraint_verified": true
+  },
+  "action": "tool.invoke",
+  "resource": {"type": "tool", "id": "monitoring.query", "version": "1.2.0"},
+  "context": {
+    "environment": "production",
+    "root_run_id": "run-771",
+    "run_id": "run-772",
+    "budget_id": "budget-run-771",
+    "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+    "purpose": "incident-management",
+    "operation_digest": "sha256:c59eaea83e35e49ad11c210f2b538855433f15a79af758c0c717dec19f038012",
+    "approval_reference": null
+  }
+}

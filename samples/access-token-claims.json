@@ -1,0 +1,21 @@
+{
+  "iss": "https://auth.example.com",
+  "sub": "user-456",
+  "aud": "urn:acme:monitoring-api",
+  "client_id": "agent-b-client",
+  "iat": 1798797600,
+  "exp": 1798797900,
+  "jti": "access-789",
+  "scope": "monitoring.read",
+  "act": {"sub": "spiffe://acme/agent-b", "act": {"sub": "spiffe://acme/agent-a"}},
+  "cnf": {"jkt": "EXAMPLE_JWK_THUMBPRINT"},
+  "https://auth.example.com/openagcp": {
+    "tenant_id": "acme",
+    "delegation_id": "deleg-b-21",
+    "root_run_id": "run-771",
+    "run_id": "run-772",
+    "delegation_depth": 1,
+    "budget_id": "budget-run-771",
+    "purpose": "incident-management"
+  }
+}

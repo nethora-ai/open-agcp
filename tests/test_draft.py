@@ -17,17 +17,19 @@ sys.path.insert(0, str(ADAPTER))
 import mcp_pep_proxy as proxy
 
 
-def example(section):
-    spec = (ROOT / "specification/OpenAGCP-SPEC-v1.1.0-draft.md").read_text()
-    block = re.search(r"``` *(?:yaml|json)\n(.*?)```", spec.split(section)[1], re.S)[1]
-    return yaml.safe_load(re.sub(r"sha256:[A-Z_]+", "sha256:" + "a"*64, block))
+SAMPLES = ROOT / "samples"
+
+
+def sample(name):
+    path = SAMPLES / name
+    return (json.loads if path.suffix == ".json" else yaml.safe_load)(path.read_text())
 
 
 class Draft(unittest.TestCase):
     def setUp(self):
-        self.request = example("#### 12.2.4 ")
-        self.response = example("### 12.3 ")
-        self.policy = example("### 12.6 ")
+        self.request = sample("authorization-request.json")
+        self.response = sample("authorization-response.json")
+        self.policy = sample("policy.yaml")
         self.reserved = True
 
         def verify(payload):
@@ -46,15 +48,29 @@ class Draft(unittest.TestCase):
         return self.pep.authorize_and_enforce_tool("monitoring.query", "1.2.0", {}, "attempt-1")
 
     def test_examples(self):
-        for name, instance in {
-            "skill": example("### 5.2 "), "memory-store": example("### 9.3 "),
-            "authorization-request": self.request, "authorization-response": self.response,
-            "event": example("### 13.1 "), "policy": self.policy,
-        }.items():
-            with self.subTest(name=name):
+        schemas = {p.name.split(".")[0] for p in (ROOT / "schemas").glob("*.schema.json")}
+        covered = set()
+        for path in SAMPLES.iterdir():
+            if path.suffix not in (".json", ".yaml") or path.name == "access-token-claims.json":
+                continue
+            name = "event" if path.stem == "budget-exhausted" else path.stem
+            with self.subTest(sample=path.name):
                 validator = proxy.validator(name)
                 Draft202012Validator.check_schema(validator.schema)
-                validator.validate(instance)
+                validator.validate(sample(path.name))
+                covered.add(name)
+        self.assertEqual(covered, schemas)
+
+    def test_reference_links(self):
+        for path in ROOT.glob("**/*.md"):
+            for link in re.findall(r"\]\(([^)]+)\)", path.read_text()):
+                if not link.startswith(("https:", "http:", "#")):
+                    self.assertTrue((path.parent / link).exists(), (path, link))
+
+    def test_ocsap_fixture(self):
+        output = subprocess.check_output([sys.executable, SAMPLES / "ocsap-1.py"], text=True)
+        reference = (ROOT / "specification/OpenAGCP-SPEC-v1.1.0-draft.md").read_text()
+        self.assertIn(output, reference)
 
     def test_limits(self):
         limits = self.policy["spec"]["budget"]["limits"]

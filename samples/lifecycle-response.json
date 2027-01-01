@@ -1,0 +1,10 @@
+{
+  "api_version": "openagcp/v1alpha1",
+  "request_id": "life-req-51",
+  "target_id": "openagcp://tenant/acme/agent/prod-support-01",
+  "action": "pause",
+  "status": "acknowledged",
+  "effective": true,
+  "limitations": [],
+  "acknowledged_at": "2027-01-01T10:31:02Z"
+}

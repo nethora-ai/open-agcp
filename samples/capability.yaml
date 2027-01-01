@@ -1,0 +1,22 @@
+apiVersion: openagcp/v1alpha1
+kind: Capability
+metadata:
+  id: openagcp://tenant/acme/capability/incident-investigation
+  name: incident-investigation
+  version: 1.1.0
+  owner: platform-engineering
+spec:
+  description: Investigate an incident and produce an evidence-backed summary.
+  composition:
+    skills:
+      - id: openagcp://tenant/acme/skill/production-incident-investigation
+        version: "2.3.0"
+    tools:
+      - monitoring.query
+      - incident.read
+  constraints:
+    environments: [staging, production]
+    dataClasses: [public, internal]
+  evidence:
+    state: verified
+    method: conformance-suite

@@ -1,0 +1,8 @@
+grant_type=urn:ietf:params:oauth:grant-type:token-exchange
+subject_token=<STS-issued-exchange-grant-for-B>
+subject_token_type=urn:ietf:params:oauth:token-type:jwt
+actor_token=<B-workload-JWT-for-STS>
+actor_token_type=urn:ietf:params:oauth:token-type:jwt
+requested_token_type=urn:ietf:params:oauth:token-type:access_token
+audience=urn:acme:monitoring-api
+scope=monitoring.read

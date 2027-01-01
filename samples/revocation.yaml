@@ -1,0 +1,20 @@
+apiVersion: openagcp/v1alpha1
+kind: Revocation
+metadata:
+  id: openagcp://tenant/acme/revocation/rvk-2027-0042
+spec:
+  target:
+    type: skill-version
+    id: openagcp://tenant/acme/skill/production-incident-investigation
+    version: 2.3.0
+  scope:
+    tenant: acme
+    environments: [production]
+  effectiveAt: "2027-01-01T10:30:00Z"
+  reason:
+    code: security-advisory
+    description: Withdraw this release pending investigation.
+  requiredActions:
+    - block-new-loads
+    - invalidate-cached-manifest
+    - report-runtime-acknowledgement

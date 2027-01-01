@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/nethora-ai/open-agcp/main/schemas/assignment.schema.json",
+  "title": "OpenAGCP Assignment",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "const": "openagcp/v1alpha1"
+    },
+    "kind": {
+      "const": "Assignment"
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "required": [
+        "target",
+        "resources"
+      ],
+      "properties": {
+        "target": {
+          "type": "object",
+          "required": [
+            "type",
+            "id"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "minLength": 1
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "resources": {
+          "minProperties": 1,
+          "type": "object",
+          "required": [],
+          "properties": {
+            "skills": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "version"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "version": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "capabilities": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "constraints": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "environments": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "agentLabels": {
+              "type": "object"
+            }
+          }
+        },
+        "selection": {
+          "type": "object",
+          "required": [
+            "mode"
+          ],
+          "properties": {
+            "mode": {
+              "type": "string",
+              "minLength": 1
+            },
+            "priority": {
+              "type": "integer"
+            }
+          }
+        },
+        "policy": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "onConflict": {
+              "type": "string",
+              "minLength": 1
+            },
+            "allowLocalOverride": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

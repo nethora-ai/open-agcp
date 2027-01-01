@@ -1,0 +1,17 @@
+{
+  "api_version": "openagcp/v1alpha1",
+  "request_id": "auth-req-9081",
+  "decision": "permit",
+  "reason_code": "READ_ALLOWED",
+  "policy_id": "production-monitoring-read",
+  "policy_version": "12",
+  "obligations": [
+    {"type": "reserve_budget"},
+    {"type": "audit"}
+  ],
+  "decision_id": "decision-3381",
+  "operation_digest": "sha256:c59eaea83e35e49ad11c210f2b538855433f15a79af758c0c717dec19f038012",
+  "budget_id": "budget-run-771",
+  "issued_at": "2027-01-01T10:03:00Z",
+  "expires_at": "2027-01-01T10:03:30Z"
+}

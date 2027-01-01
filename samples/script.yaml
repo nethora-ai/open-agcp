@@ -1,0 +1,35 @@
+apiVersion: openagcp/v1alpha1
+kind: Script
+metadata:
+  id: openagcp://tenant/acme/script/collect-service-logs
+  version: 1.4.0
+  owner: sre
+spec:
+  artifact:
+    repository: registry.example.com/openagcp/scripts/collect-service-logs
+    manifestDigest: "sha256:329c2b6abe6c896dbf22ddd1a109de7b390bf0390b82107a49016df5a87e5630"
+    signature:
+      required: true
+      verificationProfile: enterprise-release
+  runtime:
+    type: container
+    image: registry.example.com/agents/log-collector@sha256:99635739f65354c9cc276e7b77e9f6e40b6de1b6edc1366e85d6a24bdb46f7b3
+    user: "10001"
+  permissions:
+    filesystem:
+      read: ["/workspace/input"]
+      write: ["/workspace/output"]
+    network:
+      allow: ["monitoring.internal"]
+    secrets:
+      references: []
+  limits:
+    cpu: "1"
+    memory: "256Mi"
+    timeoutSeconds: 30
+    maxOutputBytes: 1048576
+  effects:
+    classification: read-only
+    productionMutation: false
+  governance:
+    approvalRequired: true

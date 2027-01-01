@@ -1,0 +1,21 @@
+{
+  "api_version": "openagcp/v1alpha1",
+  "discovery_id": "disc-001",
+  "resource": {
+    "type": "agent",
+    "id": "openagcp://tenant/acme/agent/support-assistant"
+  },
+  "source": {
+    "adapter": "a2a-catalog-adapter",
+    "uri": "https://agents.example.com/.well-known/agent-card.json"
+  },
+  "evidence": {
+    "state": "discovered",
+    "observed_at": "2027-01-01T08:00:00Z"
+  },
+  "confidence": "high",
+  "reconciliation": {
+    "status": "matched",
+    "canonical_id": "openagcp://tenant/acme/agent/support-assistant"
+  }
+}

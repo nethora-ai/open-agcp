@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/nethora-ai/open-agcp/main/schemas/lifecycle-response.schema.json",
+  "title": "OpenAGCP Lifecycle Response",
+  "type": "object",
+  "required": [
+    "request_id",
+    "target_id",
+    "action",
+    "status",
+    "effective",
+    "limitations",
+    "acknowledged_at",
+    "api_version"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "action": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "effective": {
+      "type": "boolean"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "acknowledged_at": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date-time"
+    },
+    "api_version": {
+      "const": "openagcp/v1alpha1"
+    }
+  }
+}

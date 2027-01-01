@@ -1,0 +1,21 @@
+apiVersion: openagcp/v1alpha1
+kind: Tool
+metadata:
+  id: openagcp://tenant/acme/tool/ticket.create
+  name: ticket.create
+  version: 1.0.0
+spec:
+  provider: servicenow
+  operation:
+    method: POST
+    path: /api/incidents
+  inputSchema:
+    uri: https://schemas.example.com/ticket-create.json
+  effect: write
+  data:
+    reads: [internal]
+    writes: [internal]
+  authorization:
+    action: ticket.create
+    requiredScopes: [incident.write]
+  risk: high

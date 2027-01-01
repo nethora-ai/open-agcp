@@ -1,0 +1,29 @@
+apiVersion: openagcp/v1alpha1
+kind: Plugin
+metadata:
+  id: openagcp://tenant/acme/plugin/servicenow
+  name: ServiceNow Connector
+  version: 3.4.1
+  publisher: enterprise-integrations
+spec:
+  provider:
+    name: ServiceNow
+    trust: verified
+  connection:
+    authType: oauth2
+    credentialReference: vault://prod/servicenow/acme
+    tenantScope: acme-production
+  operations:
+    approved:
+      - ticket.read
+      - ticket.create
+    denied:
+      - user.admin
+      - configuration.delete
+  network:
+    egressAllowlist:
+      - servicenow.example.com
+  governance:
+    approvalRequired: true
+    environments: [production]
+    reviewIntervalDays: 90

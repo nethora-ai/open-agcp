@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/nethora-ai/open-agcp/main/schemas/budget-reservation.schema.json",
+  "title": "OpenAGCP Budget Reservation",
+  "type": "object",
+  "required": [
+    "budget_id",
+    "run_id",
+    "operation_id",
+    "decision_id",
+    "operation_digest",
+    "estimate",
+    "api_version"
+  ],
+  "properties": {
+    "budget_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operation_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "estimate": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "minProperties": 1
+    },
+    "pricing_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "api_version": {
+      "const": "openagcp/v1alpha1"
+    }
+  }
+}

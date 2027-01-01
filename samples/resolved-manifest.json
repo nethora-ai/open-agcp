@@ -1,0 +1,34 @@
+{
+  "api_version": "openagcp/v1alpha1",
+  "tenant_id": "acme",
+  "agent_id": "openagcp://tenant/acme/agent/prod-support-01",
+  "runtime_id": "runtime://langgraph/prod",
+  "source_assignment_ids": ["openagcp://tenant/acme/assignment/prod-support-skills"],
+  "assignment_revision": 42,
+  "policy_revision": 18,
+  "budget_profile_id": "prod-support-budget-v7",
+  "revocation_revision": 12,
+  "issued_at": "2027-01-01T10:00:00Z",
+  "expires_at": "2027-01-01T10:15:00Z",
+  "skills": [
+    {
+      "id": "openagcp://tenant/acme/skill/production-incident-investigation",
+      "version": "2.3.0",
+      "manifest_digest": "sha256:329c2b6abe6c896dbf22ddd1a109de7b390bf0390b82107a49016df5a87e5630",
+      "layer_digest": "sha256:f54a83f2aa143147ff7babfb759c9d960f781b9016f902276a18ae50af845354",
+      "required": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "monitoring.query",
+      "access": "read"
+    }
+  ],
+  "denied": [],
+  "signature": {
+    "format": "detached-jws",
+    "key_id": "governance-signing-key-1",
+    "value": "ILLUSTRATIVE_DETACHED_JWS"
+  }
+}

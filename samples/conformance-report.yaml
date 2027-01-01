@@ -1,0 +1,27 @@
+apiVersion: openagcp/v1alpha1
+kind: ConformanceReport
+metadata:
+  adapter: langgraph-runtime-adapter
+  version: 1.2.0
+spec:
+  testedRuntime:
+    name: LangGraph
+    version: "tested-version"
+  results:
+    inventory: passed
+    skillDistribution: passed
+    canonicalArtifactDigest: passed
+    artifactSignature: passed
+    rfc8693Delegation: passed
+    senderConstraint: passed
+    budgetToolCalls: passed
+    budgetCost: partial
+    skillSelectionEvents: passed
+    toolAuthorization: passed
+    scriptIsolation: not-supported
+    memoryReadEvents: partial
+    memoryDeletion: not-supported
+    lifecyclePause: passed
+  limitations:
+    - "Runtime does not expose a native memory deletion API."
+    - "Script execution is delegated to an external runner."

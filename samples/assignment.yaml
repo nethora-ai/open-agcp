@@ -1,0 +1,26 @@
+apiVersion: openagcp/v1alpha1
+kind: Assignment
+metadata:
+  id: openagcp://tenant/acme/assignment/prod-support-skills
+spec:
+  target:
+    type: team
+    id: platform-production-support
+  resources:
+    skills:
+      - id: openagcp://tenant/acme/skill/production-incident-investigation
+        version: 2.3.0
+      - id: openagcp://tenant/acme/skill/change-risk-assessment
+        version: 1.2.1
+    capabilities:
+      - incident-investigation
+  constraints:
+    environments: [production]
+    agentLabels:
+      role: support
+  selection:
+    mode: automatic
+    priority: 100
+  policy:
+    onConflict: deny
+    allowLocalOverride: false

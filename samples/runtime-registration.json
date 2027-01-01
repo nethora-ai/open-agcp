@@ -1,0 +1,29 @@
+{
+  "api_version": "openagcp/v1alpha1",
+  "runtime_id": "runtime://example/langgraph-prod",
+  "agent_ids": ["openagcp://tenant/acme/agent/prod-support-01"],
+  "features": {
+    "skill_discovery": true,
+    "skill_distribution": true,
+    "canonical_artifact_verification": true,
+    "artifact_signature_verification": true,
+    "rfc8693_delegation": true,
+    "sender_constrained_tokens": true,
+    "budget_enforcement": {"delegation_depth": true, "tool_calls": true, "tokens": false, "cost": false},
+    "skill_selection_events": true,
+    "skill_execution_events": true,
+    "tool_authorization": true,
+    "script_execution": false,
+    "memory_read_events": true,
+    "memory_write_events": true,
+    "memory_gateway": false,
+    "lifecycle_pause": true,
+    "lifecycle_terminate": true,
+    "policy_cache": true
+  },
+  "evidence": {
+    "state": "verified",
+    "method": "agcp-conformance-suite",
+    "version": "1.0"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "api_version": "openagcp/v1alpha1",
+  "budget_id": "budget-run-771",
+  "run_id": "run-772",
+  "operation_id": "model-call-9-attempt-1",
+  "decision_id": "decision-model-9",
+  "operation_digest": "sha256:d03b8de2d09d1c6e17cdf36b07a4469c658bbc9c065f49273162ff4399a2df2d",
+  "estimate": {"model_calls": 1, "input_tokens": 4000, "output_tokens": 2000, "total_tokens": 6000, "cost_micros": 200000},
+  "pricing_revision": "provider-approved-2027-01"
+}

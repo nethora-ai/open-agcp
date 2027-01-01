@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/nethora-ai/open-agcp/main/schemas/discovery-result.schema.json",
+  "title": "OpenAGCP Discovery Result",
+  "type": "object",
+  "required": [
+    "discovery_id",
+    "resource",
+    "source",
+    "evidence",
+    "api_version"
+  ],
+  "properties": {
+    "discovery_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resource": {
+      "type": "object",
+      "required": [
+        "type",
+        "id"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "adapter",
+        "uri"
+      ],
+      "properties": {
+        "adapter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uri": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "state",
+        "observed_at"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "declared",
+            "discovered",
+            "observed",
+            "mapped",
+            "verified"
+          ]
+        },
+        "observed_at": {
+          "type": "string",
+          "minLength": 1,
+          "format": "date-time"
+        }
+      }
+    },
+    "confidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reconciliation": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "canonical_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "api_version": {
+      "const": "openagcp/v1alpha1"
+    }
+  }
+}

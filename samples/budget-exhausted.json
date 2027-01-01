@@ -1,0 +1,25 @@
+{
+  "specversion": "1.0",
+  "type": "openagcp.execution.budget.exhausted",
+  "source": "budget-authority://acme",
+  "id": "evt-budget-441",
+  "time": "2027-01-01T10:15:00Z",
+  "subject": "openagcp://tenant/acme/agent/prod-support-01",
+  "datacontenttype": "application/json",
+  "tenant_id": "acme",
+  "agent_id": "openagcp://tenant/acme/agent/prod-support-01",
+  "runtime_id": "runtime://langgraph/prod",
+  "run_id": "run-772",
+  "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "data": {
+    "root_run_id": "run-771",
+    "budget_id": "budget-run-771",
+    "dimension": "max_tool_calls_per_run",
+    "limit": 40,
+    "committed": 40,
+    "reserved": 0,
+    "action": "deny-and-cancel",
+    "policy_revision": 7,
+    "enforcement_status": "new_dispatch_denied"
+  }
+}

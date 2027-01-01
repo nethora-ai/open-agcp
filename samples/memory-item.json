@@ -1,0 +1,17 @@
+{
+  "id": "mem-7c12",
+  "tenant_id": "acme",
+  "subject_id": "user-123",
+  "store_id": "openagcp://tenant/acme/memory-store/support-assistant",
+  "category": "episodic",
+  "purpose": "incident-assistance",
+  "source": {
+    "type": "conversation",
+    "reference": "conversation-456",
+    "created_by": "agent://support-assistant"
+  },
+  "classification": "confidential",
+  "created_at": "2027-01-01T09:00:00Z",
+  "expires_at": "2027-06-30T23:59:59Z",
+  "content_reference": "memory-backend://items/mem-7c12"
+}

@@ -1,0 +1,38 @@
+apiVersion: openagcp/v1alpha1
+kind: MemoryStore
+metadata:
+  id: openagcp://tenant/acme/memory-store/support-assistant
+  name: Support Assistant Memory
+  owner: customer-support-platform
+spec:
+  provider:
+    type: vector-and-document
+    adapter: acme-memory-adapter
+  scope:
+    tenantIsolation: strict
+    subjects: [support-engineer]
+  categories:
+    allowed: [episodic, semantic, procedural]
+    denied: [unapproved-profile]
+  data:
+    classification: confidential
+    purposes:
+      - incident-assistance
+    prohibitedUses:
+      - employee-performance-scoring
+  operations:
+    read: true
+    write: true
+    update: true
+    export: false
+    delete: true
+  retention:
+    defaultDays: 180
+    expiryAction: delete
+  controls:
+    retrievalAuthorization: required
+    provenanceRequired: true
+    sensitiveDataScan: true
+    humanReviewFor:
+      - confidential
+      - regulated

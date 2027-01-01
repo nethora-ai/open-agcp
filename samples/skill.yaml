@@ -1,0 +1,58 @@
+apiVersion: openagcp/v1alpha1
+kind: Skill
+metadata:
+  id: openagcp://tenant/acme/skill/production-incident-investigation
+  name: production-incident-investigation
+  version: 2.3.0
+  owner: platform-engineering
+  classification: internal
+  labels:
+    domain: operations
+    risk: medium
+spec:
+  package:
+    format: agentskills
+    entrypoint: SKILL.md
+    profile: OCSAP-1
+    artifact:
+      repository: registry.example.com/openagcp/skills/incident-investigation
+      manifestDigest: "sha256:329c2b6abe6c896dbf22ddd1a109de7b390bf0390b82107a49016df5a87e5630"
+      layerDigest: "sha256:f54a83f2aa143147ff7babfb759c9d960f781b9016f902276a18ae50af845354"
+      configDigest: "sha256:550612d3c947183f4986dd0154f38584752f4d511691d44137d1276b659562fd"
+      signaturePolicy: enterprise-skill-publishers
+  description: Investigate production incidents using approved monitoring sources.
+  provides:
+    - capability: incident-investigation
+      version: ">=1.0.0"
+  requires:
+    tools:
+      - tool: monitoring.query
+        version: ">=1.2.0"
+        access: read
+      - tool: incident.read
+        access: read
+  scripts:
+    - id: collect-logs
+      path: scripts/collect-logs.py
+      digest: "sha256:7f166671ba5e2a78a8bb114cbbfa61d959dcaf26dcd83ffed9e736a626e0b25e"
+      executionProfile: restricted-python
+      permissions:
+        filesystem:
+          mode: read-only
+          paths: ["/workspace/input"]
+        network:
+          allow:
+            - monitoring.internal
+        secrets:
+          references: []
+      risk: medium
+  governance:
+    approvalRequired: true
+    approvedEnvironments: [staging, production]
+    dataClassification: internal
+    reviewIntervalDays: 180
+    allowedSelection:
+      mode: automatic-or-explicit
+  lifecycle:
+    state: published
+    notAfter: "2027-12-31T23:59:59Z"
