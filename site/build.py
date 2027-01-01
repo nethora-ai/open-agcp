@@ -28,7 +28,8 @@ for key,num,title in re.findall('<h2 id="([^"]+)">(\\d+)\\. (.*?)</h2>',source):
     source = source.replace(f'>{num}. {title}</h2>',f'><small>{num.zfill(2)}</small>{title}</h2>')
 assert nav.count('<a ') == 19
 source = source.replace('<table>','<div class="scroll"><table>').replace('</table>','</table></div>')
-document = Path('site/index.html').read_text().replace('NAVIGATION',nav).replace('DOCUMENT',source).replace('REPO',repo)
+logo = "data:image/svg+xml;base64," + base64.b64encode(Path("site/openagcp.svg").read_bytes()).decode()
+document = Path('site/index.html').read_text().replace('NAVIGATION',nav).replace('DOCUMENT',source).replace('REPO',repo).replace("LOGO_URI",logo)
 Path('/tmp/index.html').write_text(document)
 packed = base64.b64encode(gzip.compress(document.encode(),mtime=0)).decode()
 Path('/tmp/worker.js').write_text(Path('site/worker.js').read_text().replace('PACKED',packed))
